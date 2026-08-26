@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persiapan TKA 2026 - Brain Academy Bogor Permata</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icon CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' },
+            options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .footer-text {
+            font-size: 9pt;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800 bg-slate-50">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 text-white font-black text-xs px-2.5 py-1 rounded shadow-sm">
+                    BAC
+                </div>
+                <div>
+                    <h1 class="font-semibold text-slate-700 text-xs sm:text-base leading-tight">
+                        BAC Bogor - Permata (Persiapan TKA 2026)
+                    </h1>
+                    <p id="headerStudentDetail" class="hidden text-xs text-blue-600 font-medium mt-0.5">
+                        <i class="fa-solid fa-user-graduate mr-1"></i><span id="headerStudentText"></span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <!-- TIMER PILL -->
+                <div id="quizTimerHeader" class="hidden items-center space-x-1.5 bg-rose-50 border border-rose-200 text-rose-700 px-3 py-1 rounded-full text-xs sm:text-sm font-mono font-bold">
+                    <i class="fa-solid fa-clock text-rose-600 animate-pulse"></i>
+                    <span id="timerText">15:00</span>
+                </div>
+
+                <!-- PROGRESS PILL -->
+                <div id="quizProgressHeader" class="hidden items-center space-x-2 text-xs sm:text-sm bg-blue-50 text-blue-700 px-3 py-1 rounded-full font-medium">
+                    <span id="progressStatus">Progress: 0/10</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. WELCOMING PAGE -->
+        <section id="welcomeScreen" class="bg-white rounded-2xl shadow-md border border-slate-100 p-6 sm:p-10 transition-all duration-300">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                    Latihan Mingguan TKA
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-blue-600 tracking-tight font-sans">
+                    Persiapan TKA 2026
+                </h1>
+                <p class="text-slate-500 text-sm mt-2">Tim Akademik BA Bogor Permata • Geometri & Pengukuran</p>
+            </div>
+
+            <!-- DEADLINE BANNER STATUS -->
+            <div id="deadlineBanner" class="hidden mb-6 p-4 rounded-xl border text-sm font-semibold flex items-center space-x-3">
+                <i id="deadlineIcon" class="fa-solid text-lg"></i>
+                <span id="deadlineMessage"></span>
+            </div>
+
+            <div class="bg-blue-50/60 rounded-xl p-5 sm:p-6 border border-blue-100 mb-8">
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center">
+                    <i class="fa-solid fa-clipboard-list text-blue-600 mr-2.5"></i>
+                    Aturan Pengerjaan Soal Latihan
+                </h2>
+                <ol class="list-decimal list-inside space-y-2.5 text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <li class="pl-1"><span class="font-medium">Latihan akan terbuka untuk dikerjakan selama periode <strong>31 Agustus - 6 September 2026</strong>.</span></li>
+                    <li class="pl-1"><span class="font-medium">Waktu pengerjaan latihan adalah <strong>15 Menit</strong> sejak tombol mulai diklik.</span></li>
+                    <li class="pl-1"><span class="font-medium">Jawaban hanya bisa diklik <strong>1 kali</strong> ya dan pengerjaan bersifat <strong>1 kali kirim (Single Attempt)</strong>.</span></li>
+                    <li class="pl-1"><span class="font-medium">Pada akhir latihan ini, siswa dapat langsung melihat <strong>skor akhir dan analisis penguasaan materi</strong>.</span></li>
+                </ol>
+                <div class="mt-5 p-4 bg-white rounded-lg border border-blue-200/80 shadow-sm">
+                    <p class="text-blue-900 font-semibold text-sm sm:text-base italic text-center">
+                        "Semangat terus ya, Brainies! Kita berikan usaha yang maksimal untuk hasil TKA yang memuaskan ya teman-teman." 🚀✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- FORM IDENTITAS SISWA -->
+            <div id="studentFormContainer" class="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-sm mb-8 text-left">
+                <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center">
+                    <i class="fa-solid fa-id-card text-blue-600 mr-2.5"></i>
+                    Data Identitas Siswa
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inputStudentName" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                            Nama Lengkap Siswa <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="inputStudentName" placeholder="Masukkan nama lengkap kamu" 
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm transition">
+                    </div>
+                    <div>
+                        <label for="selectStudentClass" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                            Kelas <span class="text-rose-500">*</span>
+                        </label>
+                        <select id="selectStudentClass" 
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm transition bg-white">
+                            <option value="" disabled selected>Pilih Kelas</option>
+                            <option value="12 IPA 1">12 IPA 1</option>
+                            <option value="12 IPA 2">12 IPA 2</option>
+                            <option value="12 IPS 1">12 IPS 1</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="formErrorMsg" class="hidden mt-3 p-3 bg-rose-50 text-rose-700 text-xs rounded-lg border border-rose-200 items-center space-x-2">
+                    <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+                    <span>Harap isi <strong>Nama Lengkap Siswa</strong> dan pilih <strong>Kelas</strong> terlebih dahulu sebelum memulai latihan!</span>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="btnStartQuiz" onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center flex items-center justify-center space-x-2">
+                    <span>Mulai Pengerjaan Soal (15 Menit)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button id="btnViewPreviousResult" onclick="showCompletedScoreOnly()" class="hidden w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-lg transition-all text-center flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-chart-bar"></i>
+                    <span>Lihat Skor Hasil Latihan Kamu</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. SOAL LATIHAN SECTION -->
+        <section id="quizScreen" class="hidden flex-col gap-6">
+            <!-- Number Navigation Bar -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Pilih Nomor Soal:</div>
+                <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1" id="numberNavContainer">
+                    <!-- Dynamic question buttons (1 to 10) -->
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-6 sm:p-8">
+                <div class="flex justify-between items-center pb-4 mb-5 border-b border-slate-100">
+                    <span id="questionBadge" class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">
+                        Soal Nomor 1
+                    </span>
+                    <span id="questionTopic" class="text-xs text-slate-500 font-medium bg-slate-100 px-2.5 py-1 rounded-md">
+                        Geometri & Pengukuran
+                    </span>
+                </div>
+
+                <!-- Question Text -->
+                <div id="questionText" class="text-slate-800 font-normal text-base sm:text-lg leading-relaxed mb-6 space-y-3">
+                    <!-- Dynamic Question HTML -->
+                </div>
+
+                <!-- Options / Answers Container -->
+                <div id="optionsContainer" class="space-y-3 mb-6">
+                    <!-- Dynamic Options -->
+                </div>
+
+                <!-- Alert Message if answer is locked -->
+                <div id="lockMessage" class="hidden p-3 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg text-xs sm:text-sm font-medium items-center space-x-2">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Jawaban untuk nomor ini telah tersimpan dan tidak dapat diubah kembali.</span>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center pt-6 border-t border-slate-100 mt-6">
+                    <button id="btnPrev" onclick="prevQuestion()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-lg transition flex items-center space-x-2">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+                    
+                    <button id="btnNext" onclick="nextQuestion()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-lg shadow-sm transition flex items-center space-x-2">
+                        <span>Selanjutnya</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <button id="btnFinish" onclick="confirmFinishQuiz()" class="hidden px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-lg shadow-md transition flex items-center space-x-2">
+                        <span>Kirim Jawaban Latihan</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CLOSING PAGE (RESULTS & ANALYSIS) -->
+        <section id="closingScreen" class="hidden space-y-6">
+            <!-- Summary Header Card -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-6 sm:p-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-4">
+                    <i class="fa-solid fa-trophy text-2xl"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-1">Hasil Latihan TKA 2026</h2>
+                <div id="closingStudentDetail" class="text-sm font-semibold text-blue-700 mb-2">
+                    <!-- Dynamic student name & class -->
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm">Brain Academy Bogor Permata • Geometri dan Pengukuran</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 my-6">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <span class="text-xs text-blue-600 font-bold uppercase tracking-wider block">Skor Akhir</span>
+                        <span id="scoreDisplay" class="text-3xl sm:text-4xl font-black text-blue-700">0</span>
+                        <span class="text-xs text-blue-500 block font-medium mt-1">Skala 0 - 100</span>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                        <span class="text-xs text-emerald-600 font-bold uppercase tracking-wider block">Jawaban Benar</span>
+                        <span id="correctCountDisplay" class="text-3xl sm:text-4xl font-black text-emerald-600">0</span>
+                        <span class="text-xs text-emerald-500 block font-medium mt-1">Dari 10 Soal</span>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                        <span class="text-xs text-rose-600 font-bold uppercase tracking-wider block">Jawaban Salah</span>
+                        <span id="incorrectCountDisplay" class="text-3xl sm:text-4xl font-black text-rose-600">0</span>
+                        <span class="text-xs text-rose-500 block font-medium mt-1">Dari 10 Soal</span>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-100">
+                        <span class="text-xs text-amber-600 font-bold uppercase tracking-wider block">Sisa Waktu</span>
+                        <span id="remainingTimeDisplay" class="text-2xl sm:text-3xl font-black text-amber-700 mt-1 block font-mono">00:00</span>
+                        <span class="text-xs text-amber-500 block font-medium mt-1">Waktu Tersisa</span>
+                    </div>
+                </div>
+
+                <div id="scoreFeedback" class="p-4 rounded-xl text-sm font-medium border text-left">
+                    <!-- Dynamic feedback message -->
+                </div>
+            </div>
+
+            <!-- Analysis Detail Card -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-6 sm:p-8">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                    <i class="fa-solid fa-chart-pie text-blue-600 mr-2.5"></i>
+                    Analisis Penguasaan Materi & Rekomendasi Konsultasi
+                </h3>
+                <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                    Berikut adalah analisis mendalam mengenai bagian materi yang perlu kamu tingkatkan agar kamu tahu materi apa yang perlu dikonsultasikan dengan pengajar (Master Teacher) di <strong>Brain Academy Bogor Permata</strong>.
+                </p>
+
+                <div id="topicAnalysisContainer" class="space-y-4 mb-6">
+                    <!-- Dynamic Topic Breakdown -->
+                </div>
+
+                <div class="p-4 bg-blue-50 rounded-xl border border-blue-200">
+                    <h4 class="font-bold text-blue-900 text-sm mb-1 flex items-center">
+                        <i class="fa-solid fa-chalkboard-user mr-2"></i>
+                        Saran Konsultasi Pengajar:
+                    </h4>
+                    <p id="recommendationText" class="text-xs sm:text-sm text-blue-800 leading-relaxed">
+                        <!-- Dynamic consultation message -->
+                    </p>
+                </div>
+            </div>
+
+            <!-- STRICT ATTEMPT POLICY NOTICE (NO SOLUTIONS RENDERED) -->
+            <div class="p-5 bg-slate-100 border border-slate-200 rounded-2xl text-center space-y-2">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-600 mb-1">
+                    <i class="fa-solid fa-lock text-lg"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-base">Pembahasan Soal Dikunci</h4>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+                    Sesuai dengan ketentuan pengerjaan <strong>Persiapan TKA 2026</strong>, pembahasan soal dan kunci jawaban lengkap hanya dapat diakses melalui kelas konsultasi tatap muka / klinik belajar bersama Master Teacher di Brain Academy Bogor Permata.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CUSTOM MODAL CONTAINER (No alert/confirm) -->
+    <div id="appModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 transform transition-all">
+            <div class="flex items-center space-x-3 mb-4">
+                <div id="modalIconBg" class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                    <i id="modalIcon" class="fa-solid fa-circle-info text-lg"></i>
+                </div>
+                <h3 id="modalTitle" class="text-lg font-bold text-slate-800">Informasi</h3>
+            </div>
+            <p id="modalMessage" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+            <div id="modalButtons" class="flex justify-end space-x-3">
+                <!-- Dynamic Modal Buttons -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-slate-500 gap-2">
+            <p class="footer-text font-normal">
+                Copyright © 2026 Brain Academy Bogor Permata. All rights reserved.
+            </p>
+            <p class="footer-text text-slate-400">
+                TKA Matematika - Geometri dan Pengukuran
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION (DEADLINE & GOOGLE APPS SCRIPT)
+        // ==========================================
+        const CONFIG = {
+            // DEPLOYMENT WEB APP GOOGLE APPS SCRIPT URL:
+            // Masukkan link Web App dari Google Apps Script setelah dipublikasikan di sini:
+            GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbxlWC0ddPbiOtRHzMnlkCTNzAYaJce8VenyCLx-7kk0ZYNgu1qu_BbbcsqIzFxm-o5oCw/exec",
+
+            // PERIODE PENGERJAAN (ISO FORMAT)
+            // Latihan terbuka selama 31 Agustus - 6 September 2026
+            START_DATE: "2026-08-26T12:00:00",
+            END_DATE: "2026-09-06T23:59:59",
+
+            // DURASI LATIHAN (15 MENIT = 900 DETIK)
+            QUIZ_DURATION_SECONDS: 900,
+
+            // LOCAL STORAGE KEY UNTUK AUTOSAVE
+            STORAGE_KEY: "BAC_TKA_2026_SESSION_DATA"
+        };
+
+        // SOAL DATA FROM PDF
+        const questionsData = [
+            {
+                id: 1,
+                topic: "Geometri Datar (Segitiga Siku-siku)",
+                type: "mcq",
+                questionText: "Diketahui segitiga siku-siku $ABC$ yang siku-siku di titik $B$. Diketahui panjang sisi $AB=9\\text{ cm}$ dan $BC=12\\text{ cm}$. Sebuah garis tinggi ditarik dari titik $B$ tegak lurus terhadap sisi miring $AC$ dan memotong sisi $AC$ di titik $D$. Panjang segmen garis $BD$ adalah ...",
+                options: [
+                    { label: "A", text: "5,4 cm" },
+                    { label: "B", text: "6,4 cm" },
+                    { label: "C", text: "7,2 cm" },
+                    { label: "D", text: "8,0 cm" },
+                    { label: "E", text: "9,6 cm" }
+                ],
+                correctAnswer: "C"
+            },
+            {
+                id: 2,
+                topic: "Transformasi Geometri (Titik P)",
+                type: "table",
+                questionText: "Diketahui posisi awal sebuah titik pada bidang koordinat Cartesius adalah $P(3,-4)$. Tentukan kebenaran dari setiap pernyataan berikut mengenai koordinat bayangan titik $P$ setelah mengalami transformasi geometri tunggal dengan memberikan pilihan <strong>Benar</strong> atau <strong>Salah</strong>!",
+                statements: [
+                    { id: 0, text: "Bayangan titik $P(3,-4)$ setelah direfleksikan terhadap garis $y=x$ adalah $P'(-4,3)$.", correct: "Benar" },
+                    { id: 1, text: "Bayangan titik $P(3,-4)$ setelah dirotasikan sebesar $90^\\circ$ berlawanan arah jarum jam dengan pusat $O(0,0)$ adalah $P'(4,3)$.", correct: "Benar" },
+                    { id: 2, text: "Bayangan titik $P(3,-4)$ setelah ditranslasikan oleh $T=\\begin{pmatrix}-5\\\\ 2\\end{pmatrix}$ adalah $P'(-2,-6)$.", correct: "Salah" }
+                ]
+            },
+            {
+                id: 3,
+                topic: "Geometri Lingkaran (Juring & Tembereng)",
+                type: "mcq",
+                questionText: "Sebuah taman lingkaran memiliki juring $OAB$ dengan sudut pusat $\\angle AOB=60^\\circ$ dan panjang jari-jari $r=14\\text{ cm}$. Di dalam juring tersebut dibentuk segitiga sama sisi $\\Delta AOB$. Luas daerah tembereng yang dibatasi oleh busur $AB$ dan tali busur $AB$ adalah ... (Gunakan $\\pi=\\frac{22}{7}$ dan $\\sqrt{3}\\approx 1,732$)",
+                options: [
+                    { label: "A", text: "12,40 cm²" },
+                    { label: "B", text: "15,20 cm²" },
+                    { label: "C", text: "17,80 cm²" },
+                    { label: "D", text: "21,40 cm²" },
+                    { label: "E", text: "24,60 cm²" }
+                ],
+                correctAnswer: "C"
+            },
+            {
+                id: 4,
+                topic: "Transformasi Geometri Komposisi",
+                type: "mcq",
+                questionText: "Titik $A(-2,5)$ dilatasikan dengan pusat $P(1,2)$ dan faktor skala $k=-2$. Bayangan titik yang dihasilkan kemudian direfleksikan terhadap garis $y=-x$. Koordinat bayangan akhir dari titik $A$ adalah ...",
+                options: [
+                    { label: "A", text: "(-4, 7)" },
+                    { label: "B", text: "(-7, 4)" },
+                    { label: "C", text: "(4, -7)" },
+                    { label: "D", text: "(7, -4)" },
+                    { label: "E", text: "(-4, -7)" }
+                ],
+                correctAnswer: "C"
+            },
+            {
+                id: 5,
+                topic: "Kesebangunan & Geometri Trapesium",
+                type: "mcq",
+                questionText: "Diketahui trapesium $ABCD$ dengan $AB \\parallel CD$, panjang $AB=18\\text{ cm}$ dan $CD=12\\text{ cm}$. Titik $E$ terletak pada sisi $AD$ dan titik $F$ terletak pada sisi $BC$ sedemikian rupa sehingga $EF \\parallel AB$. Jika perbandingan panjang $AE:ED = 2:1$, perhatikan pernyataan-pernyataan berikut:<br>(1) Panjang segmen garis $EF$ adalah 14 cm.<br>(2) Perbandingan panjang segmen $BF:FC = 2:1$.<br>(3) Panjang $EF$ dapat dihitung dengan formulasi $EF = \\frac{AE \\cdot CD + ED \\cdot AB}{AE + ED}$<br>(4) Trapesium $ABFE$ pasti sebangun dengan trapesium $EFCD$.<br><br>Pernyataan yang <strong>BENAR</strong> adalah ...",
+                options: [
+                    { label: "A", text: "(1), (2), dan (3) saja" },
+                    { label: "B", text: "(1) dan (3) saja" },
+                    { label: "C", text: "(2) dan (4) saja" },
+                    { label: "D", text: "(4) saja" },
+                    { label: "E", text: "Semua pernyataan benar" }
+                ],
+                correctAnswer: "A"
+            },
+            {
+                id: 6,
+                topic: "Geometri Ruang (Bangun Gabungan)",
+                type: "mcq",
+                questionText: "Sebuah tangki penyimpanan bahan bakar berbentuk gabungan tabung dan kerucut pada bagian atasnya dengan alas yang berimpit tegak lurus. Jari-jari alas tabung dan kerucut adalah $7\\text{ m}$. Tinggi bagian tabung adalah $10\\text{ m}$ dan tinggi bagian kerucut adalah $24\\text{ m}$. Jika seluruh bagian luar tangki tersebut (termasuk alas bagian bawah tabung) akan dilapisi cairan anti karat, maka luas total permukaan tangki yang dilapisi adalah ... (Gunakan $\\pi=\\frac{22}{7}$)",
+                options: [
+                    { label: "A", text: "990 m²" },
+                    { label: "B", text: "1.056 m²" },
+                    { label: "C", text: "1.144 m²" },
+                    { label: "D", text: "1.298 m²" },
+                    { label: "E", text: "1.386 m²" }
+                ],
+                correctAnswer: "C"
+            },
+            {
+                id: 7,
+                topic: "Geometri Ruang (Jarak Titik ke Garis Kubus)",
+                type: "mcq",
+                questionText: "Diketahui kubus $ABCD.EFGH$ memiliki panjang rusuk $6\\text{ cm}$. Titik $P$ berada tepat di tengah-tengah rusuk tegak $CG$. Jarak tegak lurus dari titik $C$ ke garis $AP$ adalah ...",
+                options: [
+                    { label: "A", text: "√2 cm" },
+                    { label: "B", text: "2√2 cm" },
+                    { label: "C", text: "3√2 cm" },
+                    { label: "D", text: "2√3 cm" },
+                    { label: "E", text: "4√2 cm" }
+                ],
+                correctAnswer: "B"
+            },
+            {
+                id: 8,
+                topic: "Geometri Ruang (Jarak Titik ke Bidang Kubus)",
+                type: "table",
+                questionText: "Diketahui sebuah kubus $ABCD.EFGH$ memiliki panjang rusuk $12\\text{ cm}$. Tentukan kebenaran dari setiap pernyataan berikut mengenai jarak antar-objek geometri pada kubus tersebut dengan memberikan pilihan <strong>Benar</strong> atau <strong>Salah</strong>!",
+                statements: [
+                    { id: 0, text: "Jarak dari titik puncak E ke bidang diagonal BDHF adalah $6\\sqrt{2}\\text{ cm}$.", correct: "Benar" },
+                    { id: 1, text: "Jarak dari titik sudut A ke bidang samping CDEH adalah $6\\sqrt{2}\\text{ cm}$.", correct: "Benar" },
+                    { id: 2, text: "Jarak dari titik sudut A ke bidang diagonal CFH adalah $8\\sqrt{3}\\text{ cm}$.", correct: "Benar" }
+                ]
+            },
+            {
+                id: 9,
+                topic: "Persamaan Lingkaran & Transformasi",
+                type: "mcq",
+                questionText: "Sebuah lingkaran $L$ pada bidang Cartesius memiliki persamaan $x^2 + y^2 - 4x + 6y - 3 = 0$. Lingkaran tersebut ditranslasikan oleh $T=\\begin{pmatrix}3\\\\ -2\\end{pmatrix}$ kemudian dilanjutkan dengan dilatasi berpusat di titik $O(0,0)$ dengan faktor skala $k=3$. Luas daerah lingkaran hasil bayangan akhir tersebut adalah ...",
+                options: [
+                    { label: "A", text: "36π" },
+                    { label: "B", text: "48π" },
+                    { label: "C", text: "96π" },
+                    { label: "D", text: "144π" },
+                    { label: "E", text: "288π" }
+                ],
+                correctAnswer: "D"
+            },
+            {
+                id: 10,
+                topic: "Geometri Ruang (Limas Segi Empat)",
+                type: "mcq",
+                questionText: "Sebuah atap bangunan berbentuk limas segi empat beraturan $T.ABCD$ dengan panjang rusuk alas $AB=10\\text{ m}$ dan tinggi limas $TO=12\\text{ m}$ (dengan $O$ adalah titik pusat alas $ABCD$). Perhatikan pernyataan-pernyataan berikut mengenai sifat geometri limas tersebut:<br>(1) Tinggi segitiga pada sisi tegak (apotema limas) adalah 13 m.<br>(2) Luas seluruh permukaan keempat sisi tegak limas adalah $260\\text{ m}^2$.<br>(3) Volume total limas $T.ABCD$ adalah $400\\text{ m}^3$.<br>(4) Jarak tegak lurus dari titik pusat alas $O$ ke salah satu bidang tegak limas adalah $\\frac{60}{13}\\text{ m}$.<br><br>Pernyataan yang <strong>BENAR</strong> adalah ...",
+                options: [
+                    { label: "A", text: "(1), (2), dan (3) saja" },
+                    { label: "B", text: "(1) dan (3) saja" },
+                    { label: "C", text: "(2) dan (4) saja" },
+                    { label: "D", text: "(4) saja" },
+                    { label: "E", text: "Semua pernyataan benar" }
+                ],
+                correctAnswer: "E"
+            }
+        ];
+
+        // APP STATE
+        let currentIndex = 0;
+        let studentName = "";
+        let studentClass = "";
+        let userAnswers = {};
+        let timerSeconds = CONFIG.QUIZ_DURATION_SECONDS;
+        let timerInterval = null;
+        let isQuizFinished = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkDeadlineStatus();
+            initNumberNav();
+            loadAutoSaveSession();
+        });
+
+        // 1. DEADLINE CHECK FUNCTION
+        function checkDeadlineStatus() {
+            const now = new Date();
+            const startDate = new Date(CONFIG.START_DATE);
+            const endDate = new Date(CONFIG.END_DATE);
+
+            const banner = document.getElementById('deadlineBanner');
+            const icon = document.getElementById('deadlineIcon');
+            const msg = document.getElementById('deadlineMessage');
+            const startBtn = document.getElementById('btnStartQuiz');
+
+            if (now < startDate) {
+                banner.className = "mb-6 p-4 rounded-xl border bg-amber-50 text-amber-900 border-amber-200 flex items-center space-x-3";
+                icon.className = "fa-solid fa-calendar-clock text-amber-600 text-lg";
+                msg.innerText = "Latihan Belum Dibuka. Periode pengerjaan baru akan dimulai pada 31 Agustus 2026.";
+                startBtn.disabled = true;
+                startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                banner.classList.remove('hidden');
+            } else if (now > endDate) {
+                banner.className = "mb-6 p-4 rounded-xl border bg-rose-50 text-rose-900 border-rose-200 flex items-center space-x-3";
+                icon.className = "fa-solid fa-lock text-rose-600 text-lg";
+                msg.innerText = "Periode Latihan Telah Berakhir (Ditutup pada 6 September 2026). Terima kasih atas partisipasinya!";
+                startBtn.disabled = true;
+                startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // 2. AUTOSAVE & RECOVERY SYSTEM
+        function saveSession() {
+            const dataToSave = {
+                studentName,
+                studentClass,
+                currentIndex,
+                userAnswers,
+                timerSeconds,
+                isQuizFinished,
+                lastSavedAt: new Date().getTime()
+            };
+            try {
+                localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(dataToSave));
+            } catch (e) {
+                console.warn("Storage warning:", e);
+            }
+        }
+
+        function loadAutoSaveSession() {
+            try {
+                const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+                if (!saved) return;
+                const data = JSON.parse(saved);
+
+                if (data.isQuizFinished) {
+                    isQuizFinished = true;
+                    studentName = data.studentName || "";
+                    studentClass = data.studentClass || "";
+                    userAnswers = data.userAnswers || {};
+                    timerSeconds = data.timerSeconds !== undefined ? data.timerSeconds : 0;
+
+                    // Show Completed notice on welcome page
+                    document.getElementById('studentFormContainer').classList.add('hidden');
+                    document.getElementById('btnStartQuiz').classList.add('hidden');
+                    document.getElementById('btnViewPreviousResult').classList.remove('hidden');
+                    return;
+                }
+
+                if (data.studentName && data.studentClass) {
+                    studentName = data.studentName;
+                    studentClass = data.studentClass;
+                    document.getElementById('inputStudentName').value = studentName;
+                    document.getElementById('selectStudentClass').value = studentClass;
+                    currentIndex = data.currentIndex || 0;
+                    userAnswers = data.userAnswers || {};
+                    timerSeconds = data.timerSeconds !== undefined ? data.timerSeconds : CONFIG.QUIZ_DURATION_SECONDS;
+
+                    // Resume quiz automatically
+                    startQuiz(true);
+                }
+            } catch (e) {
+                console.error("Failed to restore autosave:", e);
+            }
+        }
+
+        // 3. START QUIZ & TIMER LOGIC
+        function startQuiz(isResumed = false) {
+            const nameInput = document.getElementById('inputStudentName');
+            const classSelect = document.getElementById('selectStudentClass');
+            const errorMsg = document.getElementById('formErrorMsg');
+
+            if (!isResumed) {
+                studentName = nameInput.value.trim();
+                studentClass = classSelect.value;
+            }
+
+            if (!studentName || !studentClass) {
+                errorMsg.classList.remove('hidden');
+                errorMsg.classList.add('flex');
+                if (!studentName) nameInput.classList.add('border-rose-500');
+                if (!studentClass) classSelect.classList.add('border-rose-500');
+                return;
+            }
+
+            // Update Header
+            document.getElementById('headerStudentText').innerText = `${studentName} (${studentClass})`;
+            document.getElementById('headerStudentDetail').classList.remove('hidden');
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('flex');
+            document.getElementById('quizProgressHeader').classList.remove('hidden');
+            document.getElementById('quizProgressHeader').classList.add('flex');
+            document.getElementById('quizTimerHeader').classList.remove('hidden');
+            document.getElementById('quizTimerHeader').classList.add('flex');
+
+            startTimer();
+            renderQuestion(currentIndex);
+            saveSession();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    saveSession();
+                } else {
+                    clearInterval(timerInterval);
+                    autoSubmitOnTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timerText').innerText = formatted;
+        }
+
+        function autoSubmitOnTimeout() {
+            showModal({
+                title: "Waktu Pengerjaan Habis",
+                message: "Waktu 15 menit pengerjaan latihan telah habis. Jawaban kamu akan secara otomatis dikirimkan.",
+                iconClass: "fa-solid fa-clock-rotate-left text-amber-600",
+                iconBgClass: "bg-amber-100",
+                buttons: [
+                    {
+                        text: "Mengerti",
+                        bgClass: "bg-blue-600 hover:bg-blue-700 text-white font-bold",
+                        action: () => finishQuiz()
+                    }
+                ]
+            });
+        }
+
+        function initNumberNav() {
+            const nav = document.getElementById('numberNavContainer');
+            nav.innerHTML = '';
+            questionsData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-btn-${idx}`;
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.className = `w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center border transition-all shrink-0 ${
+                    idx === currentIndex
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                        : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+                }`;
+                btn.innerText = idx + 1;
+                nav.appendChild(btn);
+            });
+        }
+
+        function updateNumberNav() {
+            questionsData.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const isAnswered = checkIsAnswered(idx);
+                
+                if (idx === currentIndex) {
+                    btn.className = 'w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center border transition-all shrink-0 bg-blue-600 text-white border-blue-600 shadow-md ring-2 ring-blue-300';
+                } else if (isAnswered) {
+                    const isCorrect = checkIsQuestionFullyCorrect(idx);
+                    if (isCorrect) {
+                        btn.className = 'w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center border transition-all shrink-0 bg-emerald-500 text-white border-emerald-500 shadow-sm';
+                    } else {
+                        btn.className = 'w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center border transition-all shrink-0 bg-rose-500 text-white border-rose-500 shadow-sm';
+                    }
+                } else {
+                    btn.className = 'w-10 h-10 rounded-xl text-sm font-bold flex items-center justify-center border transition-all shrink-0 bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+                }
+            });
+
+            let count = 0;
+            questionsData.forEach((_, idx) => {
+                if (checkIsAnswered(idx)) count++;
+            });
+            document.getElementById('progressStatus').innerText = `Progress: ${count}/10`;
+        }
+
+        function checkIsAnswered(idx) {
+            const q = questionsData[idx];
+            if (!userAnswers[q.id]) return false;
+            if (q.type === 'mcq') {
+                return userAnswers[q.id].answer !== undefined;
+            } else if (q.type === 'table') {
+                return Object.keys(userAnswers[q.id]).length === q.statements.length;
+            }
+            return false;
+        }
+
+        function checkIsQuestionFullyCorrect(idx) {
+            const q = questionsData[idx];
+            if (!userAnswers[q.id]) return false;
+            if (q.type === 'mcq') {
+                return userAnswers[q.id].isCorrect;
+            } else if (q.type === 'table') {
+                const ansObj = userAnswers[q.id];
+                return q.statements.every(st => ansObj[st.id] && ansObj[st.id].isCorrect);
+            }
+            return false;
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderQuestion(currentIndex);
+            saveSession();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion(currentIndex);
+                saveSession();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questionsData.length - 1) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+                saveSession();
+            }
+        }
+
+        function renderQuestion(index) {
+            const q = questionsData[index];
+            document.getElementById('questionBadge').innerText = `Soal Nomor ${index + 1} dari 10`;
+            document.getElementById('questionTopic').innerText = q.topic;
+            document.getElementById('questionText').innerHTML = q.questionText;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const isAnswered = checkIsAnswered(index);
+            const lockMsg = document.getElementById('lockMessage');
+            if (isAnswered) {
+                lockMsg.classList.remove('hidden');
+                lockMsg.classList.add('flex');
+            } else {
+                lockMsg.classList.add('hidden');
+                lockMsg.classList.remove('flex');
+            }
+
+            if (q.type === 'mcq') {
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    
+                    let bgClasses = "bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-slate-700";
+                    let badgeClasses = "bg-slate-100 text-slate-600 border-slate-300";
+
+                    if (userAnswers[q.id]) {
+                        btn.disabled = true;
+                        const userChoice = userAnswers[q.id].answer;
+                        if (opt.label === userChoice) {
+                            if (userAnswers[q.id].isCorrect) {
+                                bgClasses = "bg-emerald-50 border-emerald-500 text-emerald-900 font-medium ring-2 ring-emerald-400";
+                                badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+                            } else {
+                                bgClasses = "bg-rose-50 border-rose-500 text-rose-900 font-medium ring-2 ring-rose-400";
+                                badgeClasses = "bg-rose-600 text-white border-rose-600";
+                            }
+                        } else {
+                            bgClasses = "bg-slate-50 border-slate-200 text-slate-400 opacity-60 cursor-not-allowed";
+                        }
+                    }
+
+                    btn.className = `w-full text-left p-4 rounded-xl border-2 transition-all flex items-center space-x-3.5 ${bgClasses}`;
+                    btn.onclick = () => handleMCQAnswer(q.id, opt.label, q.correctAnswer);
+
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-lg border text-sm font-bold flex items-center justify-center shrink-0 ${badgeClasses}">
+                            ${opt.label}
+                        </span>
+                        <span class="text-sm sm:text-base leading-snug">${opt.text}</span>
+                    `;
+                    container.appendChild(btn);
+                });
+            } else if (q.type === 'table') {
+                const tableWrapper = document.createElement('div');
+                tableWrapper.className = "overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-sm mt-2";
+                
+                let tableHTML = `
+                    <table class="w-full text-left text-xs sm:text-sm text-slate-700">
+                        <thead class="bg-slate-100 text-slate-800 uppercase font-bold text-xs border-b border-slate-200">
+                            <tr>
+                                <th class="p-3 w-12 text-center">No.</th>
+                                <th class="p-3">Pernyataan</th>
+                                <th class="p-3 w-28 text-center">Pilihan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                `;
+
+                q.statements.forEach((st, idx) => {
+                    const ansState = userAnswers[q.id] ? userAnswers[q.id][st.id] : null;
+                    
+                    let bBtnClass = "bg-white hover:bg-emerald-50 border-slate-300 text-slate-700";
+                    let sBtnClass = "bg-white hover:bg-rose-50 border-slate-300 text-slate-700";
+                    let isLocked = false;
+
+                    if (ansState) {
+                        isLocked = true;
+                        if (ansState.answer === 'Benar') {
+                            bBtnClass = ansState.isCorrect 
+                                ? "bg-emerald-600 text-white border-emerald-600 font-bold" 
+                                : "bg-rose-600 text-white border-rose-600 font-bold";
+                            sBtnClass = "bg-slate-100 text-slate-400 opacity-50";
+                        } else if (ansState.answer === 'Salah') {
+                            sBtnClass = ansState.isCorrect 
+                                ? "bg-emerald-600 text-white border-emerald-600 font-bold" 
+                                : "bg-rose-600 text-white border-rose-600 font-bold";
+                            bBtnClass = "bg-slate-100 text-slate-400 opacity-50";
+                        }
+                    }
+
+                    tableHTML += `
+                        <tr class="hover:bg-slate-50/50">
+                            <td class="p-3 text-center font-bold text-slate-500">${idx + 1}</td>
+                            <td class="p-3 leading-relaxed">${st.text}</td>
+                            <td class="p-3 text-center">
+                                <div class="flex items-center justify-center space-x-1.5">
+                                    <button ${isLocked ? 'disabled' : ''} onclick="handleTableAnswer(${q.id}, ${st.id}, 'Benar', '${st.correct}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${bBtnClass}">
+                                        Benar
+                                    </button>
+                                    <button ${isLocked ? 'disabled' : ''} onclick="handleTableAnswer(${q.id}, ${st.id}, 'Salah', '${st.correct}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${sBtnClass}">
+                                        Salah
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table>`;
+                tableWrapper.innerHTML = tableHTML;
+                container.appendChild(tableWrapper);
+            }
+
+            document.getElementById('btnPrev').style.visibility = index === 0 ? 'hidden' : 'visible';
+            if (index === questionsData.length - 1) {
+                document.getElementById('btnNext').classList.add('hidden');
+                document.getElementById('btnFinish').classList.remove('hidden');
+            } else {
+                document.getElementById('btnNext').classList.remove('hidden');
+                document.getElementById('btnFinish').classList.add('hidden');
+            }
+
+            updateNumberNav();
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise([document.getElementById('questionText'), document.getElementById('optionsContainer')]);
+            }
+        }
+
+        function handleMCQAnswer(qId, selectedLabel, correctLabel) {
+            if (userAnswers[qId]) return;
+
+            const isCorrect = (selectedLabel === correctLabel);
+            userAnswers[qId] = { answer: selectedLabel, isCorrect };
+
+            renderQuestion(currentIndex);
+            saveSession();
+        }
+
+        function handleTableAnswer(qId, stId, selectedChoice, correctChoice) {
+            if (!userAnswers[qId]) userAnswers[qId] = {};
+            if (userAnswers[qId][stId]) return;
+
+            const isCorrect = (selectedChoice === correctChoice);
+            userAnswers[qId][stId] = { answer: selectedChoice, isCorrect };
+
+            renderQuestion(currentIndex);
+            saveSession();
+        }
+
+        function confirmFinishQuiz() {
+            let count = 0;
+            questionsData.forEach((_, idx) => {
+                if (checkIsAnswered(idx)) count++;
+            });
+
+            if (count < 10) {
+                showModal({
+                    title: "Konfirmasi Pengiriman",
+                    message: `Kamu baru menjawab ${count} dari 10 soal. Yakin ingin mengakhiri dan mengirimkan hasil latihan sekarang?`,
+                    iconClass: "fa-solid fa-circle-question text-blue-600",
+                    iconBgClass: "bg-blue-100",
+                    buttons: [
+                        {
+                            text: "Lanjutkan Mengerjakan",
+                            bgClass: "bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold",
+                            action: () => closeModal()
+                        },
+                        {
+                            text: "Kirim Jawaban",
+                            bgClass: "bg-emerald-600 hover:bg-emerald-700 text-white font-bold",
+                            action: () => {
+                                closeModal();
+                                finishQuiz();
+                            }
+                        }
+                    ]
+                });
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            isQuizFinished = true;
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('closingScreen').classList.remove('hidden');
+            document.getElementById('quizProgressHeader').classList.add('hidden');
+            document.getElementById('quizTimerHeader').classList.add('hidden');
+
+            document.getElementById('closingStudentDetail').innerHTML = `
+                <span class="inline-block bg-blue-50 border border-blue-200 px-4 py-1.5 rounded-full text-blue-900 font-semibold text-sm">
+                    <i class="fa-solid fa-user-graduate mr-1.5 text-blue-600"></i>${studentName} &bull; ${studentClass}
+                </span>
+            `;
+
+            // Calculate Scores
+            let totalScore = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            const topicStats = {};
+
+            questionsData.forEach(q => {
+                if (!topicStats[q.topic]) {
+                    topicStats[q.topic] = { total: 0, correct: 0 };
+                }
+                topicStats[q.topic].total++;
+
+                if (q.type === 'mcq') {
+                    if (userAnswers[q.id] && userAnswers[q.id].isCorrect) {
+                        correctCount++;
+                        totalScore += 10;
+                        topicStats[q.topic].correct++;
+                    } else {
+                        incorrectCount++;
+                    }
+                } else if (q.type === 'table') {
+                    const ansObj = userAnswers[q.id] || {};
+                    const isFullyCorrect = q.statements.every(st => ansObj[st.id] && ansObj[st.id].isCorrect);
+                    if (isFullyCorrect) {
+                        correctCount++;
+                        totalScore += 10;
+                        topicStats[q.topic].correct++;
+                    } else {
+                        incorrectCount++;
+                    }
+                }
+            });
+
+            // Calculate Remaining Time Text
+            const remMins = Math.floor(timerSeconds / 60);
+            const remSecs = timerSeconds % 60;
+            const remainingTimeFormatted = `${String(remMins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+
+            // Update UI Displays
+            document.getElementById('scoreDisplay').innerText = totalScore;
+            document.getElementById('correctCountDisplay').innerText = correctCount;
+            document.getElementById('incorrectCountDisplay').innerText = incorrectCount;
+            document.getElementById('remainingTimeDisplay').innerText = remainingTimeFormatted;
+
+            // Feedback Message
+            const feedbackBox = document.getElementById('scoreFeedback');
+            if (totalScore >= 80) {
+                feedbackBox.className = "p-4 rounded-xl text-sm font-medium border bg-emerald-50 text-emerald-900 border-emerald-200";
+                feedbackBox.innerHTML = `<strong>Luar biasa, Brainies! 🎉</strong> Pemahaman kamu pada materi Geometri dan Pengukuran sangat tinggi. Pertahankan konsistensimu!`;
+            } else if (totalScore >= 60) {
+                feedbackBox.className = "p-4 rounded-xl text-sm font-medium border bg-blue-50 text-blue-900 border-blue-200";
+                feedbackBox.innerHTML = `<strong>Bagus sekali! 👍</strong> Hasil latihan kamu sudah cukup solid. Perhatikan kembali beberapa detail rumus dan konsep ruang yang salah.`;
+            } else {
+                feedbackBox.className = "p-4 rounded-xl text-sm font-medium border bg-amber-50 text-amber-900 border-amber-200";
+                feedbackBox.innerHTML = `<strong>Tetap semangat! 💪</strong> Masih ada kesempatan untuk memperbaiki pemahaman konsep geometri. Konsultasikan bagian yang belum paham dengan Master Teacher!`;
+            }
+
+            // Topic Breakdown
+            const topicContainer = document.getElementById('topicAnalysisContainer');
+            topicContainer.innerHTML = '';
+            let weakTopics = [];
+            let analysisSummaryList = [];
+
+            for (const [topic, data] of Object.entries(topicStats)) {
+                const percentage = Math.round((data.correct / data.total) * 100);
+                if (percentage < 100) weakTopics.push(topic);
+                analysisSummaryList.push(`${topic}: ${data.correct}/${data.total} (${percentage}%)`);
+
+                let barColor = "bg-emerald-500";
+                if (percentage < 50) barColor = "bg-rose-500";
+                else if (percentage < 100) barColor = "bg-amber-500";
+
+                const topicCard = document.createElement('div');
+                topicCard.className = "p-3.5 bg-slate-50 rounded-xl border border-slate-200";
+                topicCard.innerHTML = `
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                        <span>${topic}</span>
+                        <span>${data.correct}/${data.total} Soal Benar (${percentage}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="${barColor} h-full transition-all duration-500" style="width: ${percentage}%"></div>
+                    </div>
+                `;
+                topicContainer.appendChild(topicCard);
+            }
+
+            const recText = document.getElementById('recommendationText');
+            if (weakTopics.length === 0) {
+                recText.innerHTML = "Kamu telah menguasai seluruh indikator soal Geometri dan Pengukuran dengan sangat sempurna!";
+            } else {
+                recText.innerHTML = `Disarankan untuk menjadwalkan <strong>Sesi Konsultasi / Klinik Pembahasan</strong> bersama Master Teacher Brain Academy Bogor Permata pada topik: <br><strong class="text-blue-900 underline">${weakTopics.join(', ')}</strong>.`;
+            }
+
+            saveSession();
+
+            // SEND DATA TO GOOGLE APPS SCRIPT
+            sendResultToGoogleSheet({
+                nama: studentName,
+                kelas: studentClass,
+                nilai: totalScore,
+                jumlahBenar: correctCount,
+                jumlahSalah: incorrectCount,
+                sisaWaktu: remainingTimeFormatted,
+                analisis: analysisSummaryList.join(" | ")
+            });
+        }
+
+        function sendResultToGoogleSheet(payload) {
+            if (!CONFIG.GAS_WEB_APP_URL || CONFIG.GAS_WEB_APP_URL.includes("EXAMPLE_DEPLOYMENT_ID")) {
+                console.warn("GAS_WEB_APP_URL belum diatur. Data pengerjaan belum dikirim ke Google Sheet.");
+                return;
+            }
+
+            const formData = new URLSearchParams();
+            formData.append("timestamp", new Date().toLocaleString("id-ID"));
+            formData.append("nama", payload.nama);
+            formData.append("kelas", payload.kelas);
+            formData.append("nilai", payload.nilai);
+            formData.append("jumlahBenar", payload.jumlahBenar);
+            formData.append("jumlahSalah", payload.jumlahSalah);
+            formData.append("sisaWaktu", payload.sisaWaktu);
+            formData.append("analisisLatihan", payload.analisis);
+
+            fetch(CONFIG.GAS_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: formData.toString()
+            }).then(() => {
+                console.log("Berhasil mengirim data laporan ke Google Sheet!");
+            }).catch(err => {
+                console.error("Gagal mengirim data ke Google Sheet:", err);
+            });
+        }
+
+        function showCompletedScoreOnly() {
+            finishQuiz();
+        }
+
+        function showModal({ title, message, iconClass, iconBgClass, buttons }) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            
+            const iconElem = document.getElementById('modalIcon');
+            iconElem.className = iconClass || "fa-solid fa-circle-info text-lg";
+            
+            const iconBg = document.getElementById('modalIconBg');
+            iconBg.className = `w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${iconBgClass || 'bg-blue-100'}`;
+
+            const btnContainer = document.getElementById('modalButtons');
+            btnContainer.innerHTML = '';
+
+            buttons.forEach(b => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-4 py-2 rounded-xl text-xs sm:text-sm transition ${b.bgClass}`;
+                btn.innerText = b.text;
+                btn.onclick = b.action;
+                btnContainer.appendChild(btn);
+            });
+
+            document.getElementById('appModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('appModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
